@@ -272,7 +272,7 @@ export default function HomePage({ navigate, openBookingModal, openOrderModal }:
                 EAST COAST HOSPITALITY
               </h3>
               <p className="text-xs text-stone-600 font-sans leading-relaxed">
-                At Blowers & Grafton, East Coast Hospitality is more than just a phrase - it’s our foundation. We create a laid-back, welcoming environment where laughter and good times flourish. With genuine connections and exceptional food and drinks, we go the extra mile to ensure every guest has a memorable experience.
+                At Blowers & Grafton, East Coast Hospitality is more than just a phrase—it's our foundation. We create a laid-back, welcoming environment where laughter and good times flourish. With genuine connections and exceptional food and drinks, we've become one of the favourite restaurants in Calgary for authentic East Coast hospitality and memorable dining experiences.
               </p>
             </div>
 
@@ -314,7 +314,7 @@ export default function HomePage({ navigate, openBookingModal, openOrderModal }:
               DAILY SPECIALS TO "FILL YER BOOTS"
             </h2>
             <p className="text-xs text-stone-600 max-w-3xl mx-auto leading-relaxed">
-              We love a good deal as much as you do! That's why we've packed our daily specials with mouthwatering favourites to satisfy your cravings. From pizza to pints, there's something for everyone, throughout the week! Check out our specials below - because eating out with friends should be just as easy on your wallet as it is tasty!
+              Looking for casual dining near me? Our daily food and drink specials make every visit worth coming back for, whether you're catching up with friends or enjoying a relaxed meal.
             </p>
           </div>
 
@@ -570,10 +570,13 @@ export default function HomePage({ navigate, openBookingModal, openOrderModal }:
       <section className="w-full bg-[#f8f9fa] py-16 md:py-24 border-b border-stone-200">
         <div className="max-w-7xl mx-auto px-4 lg:px-6 space-y-12">
           
-          <div className="text-center">
+          <div className="text-center space-y-2">
             <h2 className="font-display font-black text-2xl sm:text-4xl text-black uppercase tracking-wider">
               WHAT OUR GUESTS SAY
             </h2>
+            <p className="text-xs text-stone-600 max-w-3xl mx-auto leading-relaxed font-sans">
+              See why guests searching for restaurants near me continue to choose Blowers & Grafton for authentic East Coast hospitality.
+            </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -829,6 +832,62 @@ export default function HomePage({ navigate, openBookingModal, openOrderModal }:
             ))}
           </div>
 
+        </div>
+      </section>
+
+      {/* SECTION 10.5: FAQ SECTION */}
+      <section className="w-full bg-white py-24 border-b border-stone-200">
+        <div className="max-w-6xl mx-auto px-6 lg:px-8 space-y-16">
+          <div className="text-center space-y-3">
+            <h2 className="font-display font-black text-3xl sm:text-5xl text-stone-950 uppercase tracking-widest">
+              Frequently Asked Questions
+            </h2>
+            <p className="text-xs text-stone-600 max-w-2xl mx-auto font-sans leading-relaxed">
+              Have questions about Blowers & Grafton? Find answers to our most commonly asked questions below.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
+            {/* FAQ 1 */}
+            <div className="space-y-3 border-l-2 border-brand-red pl-5">
+              <h3 className="font-display font-black text-sm tracking-wide text-stone-950 uppercase">
+                1. Why is Blowers & Grafton one of the favourite restaurants in Calgary?
+              </h3>
+              <p className="text-xs text-stone-600 font-sans leading-relaxed">
+                Blowers & Grafton combines authentic East Coast hospitality with signature donairs, fresh seafood, handcrafted burgers, and a welcoming atmosphere that keeps guests coming back.
+              </p>
+            </div>
+
+            {/* FAQ 2 */}
+            <div className="space-y-3 border-l-2 border-brand-red pl-5">
+              <h3 className="font-display font-black text-sm tracking-wide text-stone-950 uppercase">
+                2. Is Blowers & Grafton a good choice for family restaurants in Calgary?
+              </h3>
+              <p className="text-xs text-stone-600 font-sans leading-relaxed">
+                Yes. Our relaxed atmosphere, diverse menu, and daily specials make Blowers & Grafton a great place for family meals, celebrations, and casual get-togethers.
+              </p>
+            </div>
+
+            {/* FAQ 3 */}
+            <div className="space-y-3 border-l-2 border-brand-red pl-5">
+              <h3 className="font-display font-black text-sm tracking-wide text-stone-950 uppercase">
+                3. Do you serve fresh seafood?
+              </h3>
+              <p className="text-xs text-stone-600 font-sans leading-relaxed">
+                Absolutely. Our menu features East Coast-inspired favourites, including Mini Lobster Rolls, Fish & Chips, and other seafood classics prepared with quality ingredients.
+              </p>
+            </div>
+
+            {/* FAQ 4 */}
+            <div className="space-y-3 border-l-2 border-brand-red pl-5">
+              <h3 className="font-display font-black text-sm tracking-wide text-stone-950 uppercase">
+                4. Where can I find Blowers & Grafton?
+              </h3>
+              <p className="text-xs text-stone-600 font-sans leading-relaxed">
+                With locations across Alberta, it's easy to enjoy authentic East Coast comfort food wherever you are. Visit our Locations page to find the restaurant nearest you.
+              </p>
+            </div>
+          </div>
         </div>
       </section>
 

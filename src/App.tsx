@@ -33,9 +33,44 @@ export default function App() {
   const [feedbackMsg, setFeedbackMsg] = useState("");
   const [careerMsg, setCareerMsg] = useState("");
 
-  // Scroll to top on navigation
+  // Scroll to top and update SEO title/meta description on navigation
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "smooth" });
+
+    // Route-specific SEO details
+    let title = "Blowers & Grafton | Halifax Street Food & Bar";
+    let description = "Enjoy authentic East Coast dining, fresh seafood, handcrafted burgers, donairs, daily specials, and genuine hospitality at Blowers & Grafton.";
+
+    if (currentRoute === "home" || currentRoute === "") {
+      title = "Restaurants in Calgary | East Coast Dining | Blowers & Grafton";
+      description = "Looking for restaurants in Calgary? Enjoy authentic East Coast dining, fresh seafood, handcrafted burgers, donairs, daily specials, and genuine hospitality at Blowers & Grafton";
+    } else if (currentRoute === "menu") {
+      title = "Our Menu | Authentic East Coast Street Food | Blowers & Grafton";
+      description = "Explore our menu of legendary Halifax donairs, garlic fingers, fresh lobster rolls, crispy pepperoni chips, and handcrafted beverages.";
+    } else if (currentRoute === "locations" || currentRoute.startsWith("location/")) {
+      title = "Find a Location Near You | Blowers & Grafton";
+      description = "Find a Blowers & Grafton restaurant near you in Calgary, Edmonton, Sherwood Park, Lloydminster, Lethbridge, or Medicine Hat.";
+    } else if (currentRoute === "about") {
+      title = "Our Story & Hospitality | Blowers & Grafton";
+      description = "Discover the heart of Blowers & Grafton. Rooted in East Coast hospitality, we bring the vibrant streets of Halifax to Alberta.";
+    } else if (currentRoute === "events") {
+      title = "Upcoming Events & Specials | Blowers & Grafton";
+      description = "Stay updated on upcoming live events, kitchen parties, trivia nights, and special food/drink promos at your nearest Blowers & Grafton.";
+    } else if (currentRoute === "gift-cards") {
+      title = "Give the Gift of East Coast Hospitality | Blowers & Grafton";
+      description = "Purchase physical or digital Blowers & Grafton gift cards—the perfect gift for authentic donairs, seafood, and drinks.";
+    }
+
+    document.title = title;
+
+    // Update or create meta description tag
+    let metaDesc = document.querySelector('meta[name="description"]');
+    if (!metaDesc) {
+      metaDesc = document.createElement('meta');
+      metaDesc.setAttribute('name', 'description');
+      document.head.appendChild(metaDesc);
+    }
+    metaDesc.setAttribute('content', description);
   }, [currentRoute]);
 
   const handleNavigate = (route: string) => {
