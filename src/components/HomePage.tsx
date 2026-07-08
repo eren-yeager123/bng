@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Anchor, ChefHat, Utensils, ArrowRight, ChevronLeft, ChevronRight, Star, Heart, Compass, Sparkles, Fish, Calendar } from "lucide-react";
 import { dailySpecials, guestReviews, locations } from "../data";
 
@@ -10,6 +10,39 @@ interface HomePageProps {
 
 export default function HomePage({ navigate, openBookingModal, openOrderModal }: HomePageProps) {
   const [activeDayIdx, setActiveDayIdx] = useState(4); // Default to Friday (index 4) for high-energy initial vibe
+  const [currentSlide, setCurrentSlide] = useState(0);
+
+  const carouselSlides = [
+    {
+      title: "SHUCKIN' THURSDAYS",
+      subtitle: "NOW AVAILABLE!",
+      buttonText: "BOOK YOUR TABLE!",
+      action: openBookingModal,
+      bgImage: "https://images.unsplash.com/photo-1553618551-fba689030290?auto=format&fit=crop&w=1600&q=80"
+    },
+    {
+      title: "HALIFAX STREET FOOD",
+      subtitle: "FOR PICKUP OR DELIVERY",
+      buttonText: "ORDER NOW!",
+      action: openOrderModal,
+      bgImage: "https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&w=1600&q=80"
+    },
+    {
+      title: "HALI HOUR",
+      subtitle: "FOOD & DRINK SPECIALS",
+      subtitle2: "2 PM - 5 PM & 9 PM - CLOSE EVERYDAY!",
+      buttonText: "HALI HOUR MENU",
+      action: () => navigate("menu"),
+      bgImage: "https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1600&q=80"
+    }
+  ];
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentSlide((prev) => (prev + 1) % carouselSlides.length);
+    }, 5000); // Auto-scroll every 5 seconds
+    return () => clearInterval(interval);
+  }, [carouselSlides.length]);
 
   const handleNextDay = () => {
     setActiveDayIdx((prev) => (prev + 1) % dailySpecials.length);
@@ -52,14 +85,16 @@ export default function HomePage({ navigate, openBookingModal, openOrderModal }:
       </section>
 
       {/* SECTION 2: ANNOUNCEMENT RIBBON */}
-      <section className="w-full bg-black border-y border-stone-900 py-8">
-        <div className="max-w-7xl mx-auto px-4 lg:px-6 flex flex-col md:flex-row items-center justify-between gap-6">
-          <div className="text-center md:text-left space-y-1">
-            <p className="text-[10px] font-display tracking-widest font-black uppercase text-stone-400">
-              A Journey Rooted in East Coast Hospitality
-            </p>
-            <h2 className="text-sm sm:text-base font-display font-black uppercase tracking-widest text-white flex flex-wrap items-center justify-center md:justify-start gap-x-3 gap-y-1">
-              <span className="relative group py-1 cursor-pointer">
+      <section className="w-full bg-black border-y border-stone-900 py-8 md:py-10">
+        <div className="max-w-7xl mx-auto px-6 lg:px-12 flex flex-col lg:flex-row items-center justify-between gap-6 md:gap-8">
+          
+          {/* Left Side: Brand Statement and Locations */}
+          <div className="text-center lg:text-left space-y-1.5">
+            <h3 className="text-white font-display font-black text-sm sm:text-base md:text-lg uppercase tracking-widest leading-snug">
+              A Journey Rooted in East Coast Hospitality.
+            </h3>
+            <h2 className="text-white font-display font-black text-sm sm:text-base md:text-lg uppercase tracking-widest leading-snug flex flex-wrap items-center justify-center lg:justify-start gap-x-2.5 gap-y-1">
+              <span className="relative group py-0.5 cursor-pointer">
                 <span className="hover:text-brand-red transition-colors text-white">Calgary</span>
                 <span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 hidden group-hover:flex flex-col bg-stone-950 border border-stone-800 text-stone-200 text-[10px] tracking-widest font-bold uppercase p-3 gap-2 shadow-2xl w-44 z-30">
                   {locations.filter(l => l.city === "Calgary").map(loc => (
@@ -73,8 +108,8 @@ export default function HomePage({ navigate, openBookingModal, openOrderModal }:
                   ))}
                 </span>
               </span>
-              <span className="text-stone-700 opacity-60">|</span>
-              <span className="relative group py-1 cursor-pointer">
+              <span className="text-stone-600 font-normal select-none">|</span>
+              <span className="relative group py-0.5 cursor-pointer">
                 <span className="hover:text-brand-red transition-colors text-white">Edmonton</span>
                 <span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 hidden group-hover:flex flex-col bg-stone-950 border border-stone-800 text-stone-200 text-[10px] tracking-widest font-bold uppercase p-3 gap-2 shadow-2xl w-44 z-30">
                   {locations.filter(l => l.city === "Edmonton" || l.city === "Sherwood Park" || l.city === "Lloydminster").map(loc => (
@@ -88,8 +123,8 @@ export default function HomePage({ navigate, openBookingModal, openOrderModal }:
                   ))}
                 </span>
               </span>
-              <span className="text-stone-700 opacity-60">|</span>
-              <span className="relative group py-1 cursor-pointer">
+              <span className="text-stone-600 font-normal select-none">|</span>
+              <span className="relative group py-0.5 cursor-pointer">
                 <span className="hover:text-brand-red transition-colors text-white">Lethbridge</span>
                 <span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 hidden group-hover:flex flex-col bg-stone-950 border border-stone-800 text-stone-200 text-[10px] tracking-widest font-bold uppercase p-3 gap-2 shadow-2xl w-44 z-30">
                   {locations.filter(l => l.city === "Lethbridge").map(loc => (
@@ -103,8 +138,8 @@ export default function HomePage({ navigate, openBookingModal, openOrderModal }:
                   ))}
                 </span>
               </span>
-              <span className="text-stone-700 opacity-60">|</span>
-              <span className="relative group py-1 cursor-pointer">
+              <span className="text-stone-600 font-normal select-none">|</span>
+              <span className="relative group py-0.5 cursor-pointer">
                 <span className="hover:text-brand-red transition-colors text-white">Medicine Hat</span>
                 <span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 hidden group-hover:flex flex-col bg-stone-950 border border-stone-800 text-stone-200 text-[10px] tracking-widest font-bold uppercase p-3 gap-2 shadow-2xl w-44 z-30">
                   {locations.filter(l => l.city === "Medicine Hat").map(loc => (
@@ -118,77 +153,102 @@ export default function HomePage({ navigate, openBookingModal, openOrderModal }:
                   ))}
                 </span>
               </span>
-              <span className="text-stone-700 opacity-60">|</span>
-              <span className="relative group py-1 cursor-pointer">
-                <span className="hover:text-brand-red transition-colors text-white">Red Deer</span>
-                <span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 hidden group-hover:flex flex-col bg-stone-950 border border-stone-800 text-stone-200 text-[10px] tracking-widest font-bold uppercase p-3 gap-2 shadow-2xl w-44 z-30">
-                  {locations.filter(l => l.city === "Red Deer").map(loc => (
-                    <button 
-                      key={loc.id} 
-                      onClick={() => navigate(`location/${loc.id}`)}
-                      className="hover:text-brand-red transition-colors text-left py-1 border-b border-stone-900 last:border-0"
-                    >
-                      B&G {loc.name}
-                    </button>
-                  ))}
-                </span>
-              </span>
             </h2>
           </div>
-          <div className="flex items-center gap-4 w-full md:w-auto">
+
+          {/* Right Side: Action Buttons */}
+          <div className="flex flex-col sm:flex-row items-center gap-4 w-full lg:w-auto">
             <button
               onClick={openBookingModal}
-              className="flex-1 md:flex-none bg-brand-red text-white hover:bg-brand-red-hover font-display font-black text-[10px] tracking-widest uppercase px-6 py-3 transition-all duration-200 cursor-pointer"
+              className="w-full sm:w-48 bg-brand-red hover:bg-[#8d1d1a] text-white font-display font-black text-xs md:text-sm tracking-widest uppercase py-4 transition-all duration-300 rounded-none shadow-md cursor-pointer text-center"
             >
               Book A Table
             </button>
             <button
               onClick={() => navigate("menu")}
-              className="flex-1 md:flex-none bg-brand-red text-white hover:bg-brand-red-hover font-display font-black text-[10px] tracking-widest uppercase px-6 py-3 transition-all duration-200 cursor-pointer"
+              className="w-full sm:w-48 bg-brand-red hover:bg-[#8d1d1a] text-white font-display font-black text-xs md:text-sm tracking-widest uppercase py-4 transition-all duration-300 rounded-none shadow-md cursor-pointer text-center"
             >
               See Our Menu
             </button>
           </div>
+
         </div>
       </section>
 
-      {/* SECTION 3: HALI HOUR */}
-      <section className="relative w-full py-28 overflow-hidden flex items-center justify-center">
-        {/* Ambient sliding arrows on sides */}
-        <div className="absolute left-4 lg:left-8 top-1/2 -translate-y-1/2 hidden md:flex items-center justify-center w-12 h-12 rounded-full border border-white/20 text-white/50 hover:text-white hover:border-white transition-all cursor-pointer">
-          <ChevronLeft size={24} />
-        </div>
-        <div className="absolute right-4 lg:right-8 top-1/2 -translate-y-1/2 hidden md:flex items-center justify-center w-12 h-12 rounded-full border border-white/20 text-white/50 hover:text-white hover:border-white transition-all cursor-pointer">
-          <ChevronRight size={24} />
-        </div>
+      {/* SECTION 3: AUTOMATED CAROUSEL */}
+      <section className="relative w-full overflow-hidden bg-black select-none">
+        {/* Slides Wrapper */}
+        <div className="relative w-full h-[400px] sm:h-[450px] md:h-[550px]">
+          <div 
+            className="flex h-full w-full transition-transform duration-700 ease-in-out"
+            style={{ transform: `translateX(-${currentSlide * 100}%)` }}
+          >
+            {carouselSlides.map((slide, idx) => (
+              <div key={idx} className="w-full h-full shrink-0 relative flex items-center justify-center">
+                {/* Background Image with Overlay */}
+                <div 
+                  className="absolute inset-0 bg-cover bg-center"
+                  style={{ backgroundImage: `url('${slide.bgImage}')` }}
+                >
+                  <div className="absolute inset-0 bg-stone-950/75"></div>
+                </div>
 
-        <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1200&q=80')] bg-cover bg-center">
-          <div className="absolute inset-0 bg-stone-950/80"></div>
-        </div>
-
-        <div className="relative z-10 max-w-4xl mx-auto px-4 text-center space-y-4">
-          <h2 className="font-display font-black text-6xl sm:text-8xl tracking-tight text-white uppercase leading-none">
-            Hali Hour
-          </h2>
-          <p className="font-display font-black text-sm sm:text-base tracking-[0.25em] text-white uppercase">
-            Food & Drink Specials
-          </p>
-          <p className="font-display font-extrabold text-xs sm:text-sm tracking-wider text-white uppercase">
-            2 PM - 5 PM & 9 PM - CLOSE
-          </p>
-          <p className="font-display font-black text-xs sm:text-sm tracking-wider text-brand-gold uppercase">
-            EVERYDAY!
-          </p>
-          <div className="max-w-xl mx-auto text-xs text-stone-300 font-display leading-relaxed pt-2">
-            Unwind with our hand-crafted draft cocktails, exclusive local seaport beers, and delicious street snack plates priced to keep your spirits high and wallet happy.
+                {/* Slide content overlay */}
+                <div className="relative z-10 max-w-4xl mx-auto px-6 text-center space-y-4 md:space-y-6">
+                  <h2 className="font-display font-black text-4xl sm:text-6xl md:text-7xl lg:text-8xl tracking-wider text-white uppercase leading-none">
+                    {slide.title}
+                  </h2>
+                  <p className="font-display font-black text-xs sm:text-sm md:text-base tracking-[0.2em] text-stone-200 uppercase">
+                    {slide.subtitle}
+                  </p>
+                  {slide.subtitle2 && (
+                    <p className="font-display font-black text-xs sm:text-sm md:text-base tracking-[0.1em] text-brand-gold uppercase">
+                      {slide.subtitle2}
+                    </p>
+                  )}
+                  <div className="pt-4">
+                    <button
+                      onClick={slide.action}
+                      className="bg-[#c5a880] hover:bg-[#ab8b5e] text-white font-display font-black text-xs md:text-sm tracking-widest uppercase px-8 py-3.5 sm:px-10 sm:py-4 transition-all duration-200 cursor-pointer shadow-xl border border-[#c5a880]/10 hover:border-transparent rounded-none"
+                    >
+                      {slide.buttonText}
+                    </button>
+                  </div>
+                </div>
+              </div>
+            ))}
           </div>
-          <div className="pt-6">
-            <button
-              onClick={() => navigate("menu")}
-              className="bg-[#c5a880] text-stone-950 hover:bg-[#ab8b5e] font-display font-black text-xs tracking-widest uppercase px-10 py-4 transition-all duration-200 cursor-pointer"
-            >
-              Hali Hour Menu
-            </button>
+
+          {/* Left Navigation Arrow */}
+          <button 
+            onClick={() => setCurrentSlide((prev) => (prev - 1 + carouselSlides.length) % carouselSlides.length)}
+            aria-label="Previous Slide"
+            className="absolute left-3 md:left-6 lg:left-8 top-1/2 -translate-y-1/2 flex items-center justify-center w-10 h-10 md:w-12 md:h-12 rounded-full border border-white/20 text-white/50 hover:text-white hover:border-white hover:bg-white/5 transition-all cursor-pointer z-20"
+          >
+            <ChevronLeft size={24} className="md:w-7 md:h-7" />
+          </button>
+
+          {/* Right Navigation Arrow */}
+          <button 
+            onClick={() => setCurrentSlide((prev) => (prev + 1) % carouselSlides.length)}
+            aria-label="Next Slide"
+            className="absolute right-3 md:right-6 lg:right-8 top-1/2 -translate-y-1/2 flex items-center justify-center w-10 h-10 md:w-12 md:h-12 rounded-full border border-white/20 text-white/50 hover:text-white hover:border-white hover:bg-white/5 transition-all cursor-pointer z-20"
+          >
+            <ChevronRight size={24} className="md:w-7 md:h-7" />
+          </button>
+
+          {/* Dot Indicators */}
+          <div className="absolute bottom-5 left-0 right-0 flex justify-center gap-2.5 z-20">
+            {carouselSlides.map((_, idx) => (
+              <button
+                key={idx}
+                onClick={() => setCurrentSlide(idx)}
+                aria-label={`Go to slide ${idx + 1}`}
+                className={`w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full transition-all duration-300 ${
+                  idx === currentSlide ? "bg-[#c5a880] scale-125" : "bg-white/30 hover:bg-white/50"
+                }`}
+              />
+            ))}
           </div>
         </div>
       </section>
@@ -390,14 +450,14 @@ export default function HomePage({ navigate, openBookingModal, openOrderModal }:
 
       {/* SECTION 7: STORY & HISTORY (VIDEO SECTION) */}
       <section className="w-full bg-white py-16 md:py-24 border-b border-stone-200">
-        <div className="max-w-7xl mx-auto px-4 lg:px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div className="max-w-7xl mx-auto px-4 lg:px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           
           {/* Left Column: Styled YouTube Video Embed */}
           <div className="lg:col-span-7">
-            <div className="relative aspect-video w-full bg-black shadow-2xl overflow-hidden border border-stone-200">
+            <div className="relative aspect-video w-full bg-black shadow-2xl overflow-hidden border-4 border-brand-gold">
               <iframe
                 className="absolute inset-0 w-full h-full"
-                src="https://www.youtube.com/embed/SOf-wepE39E?autoplay=0&mute=1"
+                src="https://www.youtube.com/embed/WmsQFq2OqWY?autoplay=0&mute=1"
                 title="Blowers & Grafton - About Us"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                 allowFullScreen
@@ -407,7 +467,7 @@ export default function HomePage({ navigate, openBookingModal, openOrderModal }:
           </div>
 
           {/* Right Column: Text & Stacked Red Buttons */}
-          <div className="lg:col-span-5 flex flex-col justify-center space-y-6">
+          <div className="lg:col-span-5 flex flex-col justify-between h-full space-y-6">
             <div className="text-stone-800 font-sans text-sm sm:text-[15px] leading-relaxed space-y-5">
               <p>
                 The captivating story of Blowers & Grafton begins with a charming little Donair and Pizza shop nestled within the vibrant hub of the Halifax waterfront. Here, Blowers & Grafton Co-Founder Josh Robinson combined his passion for food and knack for business to sell mouthwatering Halifax street food to locals and tourists alike.
@@ -421,13 +481,13 @@ export default function HomePage({ navigate, openBookingModal, openOrderModal }:
             <div className="flex flex-col gap-3 pt-2">
               <button
                 onClick={() => navigate("about")}
-                className="w-full bg-brand-red hover:bg-[#8d1d1a] text-white font-display font-black text-xs tracking-widest uppercase py-4 transition-all duration-300 rounded-none shadow-md cursor-pointer text-center"
+                className="w-full bg-brand-red hover:bg-[#8d1d1a] text-white font-display font-black text-xs tracking-widest uppercase py-4 transition-all duration-300 rounded-md shadow-md cursor-pointer text-center"
               >
                 Learn More
               </button>
               <button
                 onClick={openBookingModal}
-                className="w-full bg-brand-red hover:bg-[#8d1d1a] text-white font-display font-black text-xs tracking-widest uppercase py-4 transition-all duration-300 rounded-none shadow-md cursor-pointer text-center"
+                className="w-full bg-brand-red hover:bg-[#8d1d1a] text-white font-display font-black text-xs tracking-widest uppercase py-4 transition-all duration-300 rounded-md shadow-md cursor-pointer text-center"
               >
                 Book A Table
               </button>
@@ -481,10 +541,10 @@ export default function HomePage({ navigate, openBookingModal, openOrderModal }:
 
       {/* SECTION 9: DISCOVER / LOCATIONS HUB */}
       <section className="w-full bg-white py-16 md:py-24 border-b border-stone-200">
-        <div className="max-w-7xl mx-auto px-4 lg:px-6 space-y-12">
+        <div className="max-w-7xl mx-auto px-4 lg:px-6">
           
           {/* High Fidelity Banner from Screenshot 2 */}
-          <div className="text-center space-y-2 pb-6 max-w-5xl mx-auto">
+          <div className="text-center space-y-2 max-w-5xl mx-auto">
             <h2 className="font-display font-black text-2xl sm:text-4xl text-black uppercase tracking-wider">
               DISCOVER BLOWERS & GRAFTON’S
             </h2>
@@ -500,89 +560,6 @@ export default function HomePage({ navigate, openBookingModal, openOrderModal }:
               >
                 Check Our Locations
               </button>
-            </div>
-          </div>
-
-          {/* Interactive Hover Grid of Regional Locations */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto pt-6">
-            {/* Calgary */}
-            <div className="bg-white border border-stone-200 p-6 space-y-4 transition-all duration-300 group relative">
-              <div className="space-y-1">
-                <span className="text-[10px] text-brand-red font-black uppercase tracking-widest font-display">Region</span>
-                <h3 className="font-display font-black text-xl text-stone-950 uppercase">Calgary</h3>
-              </div>
-              <div className="space-y-2 pt-2">
-                {locations.filter(l => l.city === "Calgary").map(loc => (
-                  <button
-                    key={loc.id}
-                    onClick={() => navigate(`location/${loc.id}`)}
-                    className="w-full text-left py-2.5 px-3 bg-stone-50 hover:bg-brand-red hover:text-white border border-stone-200 text-stone-800 text-xs font-display font-black uppercase tracking-widest transition-all duration-200 flex items-center justify-between cursor-pointer"
-                  >
-                    <span>{loc.name}</span>
-                    <ArrowRight size={12} />
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            {/* Edmonton */}
-            <div className="bg-white border border-stone-200 p-6 space-y-4 transition-all duration-300 group relative">
-              <div className="space-y-1">
-                <span className="text-[10px] text-brand-red font-black uppercase tracking-widest font-display">Region</span>
-                <h3 className="font-display font-black text-xl text-stone-950 uppercase">Edmonton</h3>
-              </div>
-              <div className="space-y-2 pt-2">
-                {locations.filter(l => l.city === "Edmonton").map(loc => (
-                  <button
-                    key={loc.id}
-                    onClick={() => navigate(`location/${loc.id}`)}
-                    className="w-full text-left py-2.5 px-3 bg-stone-50 hover:bg-brand-red hover:text-white border border-stone-200 text-stone-800 text-xs font-display font-black uppercase tracking-widest transition-all duration-200 flex items-center justify-between cursor-pointer"
-                  >
-                    <span>{loc.name}</span>
-                    <ArrowRight size={12} />
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            {/* Central Alberta */}
-            <div className="bg-white border border-stone-200 p-6 space-y-4 transition-all duration-300 group relative">
-              <div className="space-y-1">
-                <span className="text-[10px] text-brand-red font-black uppercase tracking-widest font-display">Region</span>
-                <h3 className="font-display font-black text-xl text-stone-950 uppercase">Central</h3>
-              </div>
-              <div className="space-y-2 pt-2">
-                {locations.filter(l => ["Red Deer", "Sherwood Park", "Lloydminster"].includes(l.city)).map(loc => (
-                  <button
-                    key={loc.id}
-                    onClick={() => navigate(`location/${loc.id}`)}
-                    className="w-full text-left py-2.5 px-3 bg-stone-50 hover:bg-brand-red hover:text-white border border-stone-200 text-stone-800 text-xs font-display font-black uppercase tracking-widest transition-all duration-200 flex items-center justify-between cursor-pointer"
-                  >
-                    <span>{loc.name} ({loc.city})</span>
-                    <ArrowRight size={12} />
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            {/* Southern Alberta */}
-            <div className="bg-white border border-stone-200 p-6 space-y-4 transition-all duration-300 group relative">
-              <div className="space-y-1">
-                <span className="text-[10px] text-brand-red font-black uppercase tracking-widest font-display">Region</span>
-                <h3 className="font-display font-black text-xl text-stone-950 uppercase">Southern</h3>
-              </div>
-              <div className="space-y-2 pt-2">
-                {locations.filter(l => ["Lethbridge", "Medicine Hat"].includes(l.city)).map(loc => (
-                  <button
-                    key={loc.id}
-                    onClick={() => navigate(`location/${loc.id}`)}
-                    className="w-full text-left py-2.5 px-3 bg-stone-50 hover:bg-brand-red hover:text-white border border-stone-200 text-stone-800 text-xs font-display font-black uppercase tracking-widest transition-all duration-200 flex items-center justify-between cursor-pointer"
-                  >
-                    <span>{loc.name}</span>
-                    <ArrowRight size={12} />
-                  </button>
-                ))}
-              </div>
             </div>
           </div>
 
@@ -855,33 +832,150 @@ export default function HomePage({ navigate, openBookingModal, openOrderModal }:
         </div>
       </section>
 
-      {/* SECTION 11: INSTAGRAM FOOD GRID */}
-      <section className="w-full bg-white py-8 border-b border-stone-200">
-        <div className="max-w-full px-4 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-4">
-          <div className="aspect-square overflow-hidden border border-stone-200 group relative">
-            <img src="https://images.unsplash.com/photo-1561651823-34fed022540e?auto=format&fit=crop&w=300&q=80" alt="Food 1" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-            <div className="absolute inset-0 bg-brand-red/90 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center"><span className="text-[10px] uppercase font-display font-black tracking-widest bg-white px-3 py-1.5 text-stone-950">Halifax Donair</span></div>
+      {/* SECTION 11: INSTAGRAM/FOOD FLUSH GRID (2x5 SEAMLESS) */}
+      <section className="w-full bg-white border-t border-stone-200">
+        <div className="w-full grid grid-cols-2 md:grid-cols-5 gap-0">
+          
+          {/* Row 1 - Item 1: Lobster Roll */}
+          <div className="aspect-square overflow-hidden group relative cursor-pointer">
+            <img 
+              src="https://images.unsplash.com/photo-1559742811-82410b51c4c4?auto=format&fit=crop&w=600&q=80" 
+              alt="Lobster Roll" 
+              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out" 
+            />
+            <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+              <span className="text-xs uppercase font-display font-black tracking-widest text-white border-b-2 border-brand-red pb-1">
+                Lobster Roll
+              </span>
+            </div>
           </div>
-          <div className="aspect-square overflow-hidden border border-stone-200 group relative">
-            <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=300&q=80" alt="Food 2" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-            <div className="absolute inset-0 bg-brand-red/90 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center"><span className="text-[10px] uppercase font-display font-black tracking-widest bg-white px-3 py-1.5 text-stone-950">Garlic Fingers</span></div>
+
+          {/* Row 1 - Item 2: Donair Spring Rolls */}
+          <div className="aspect-square overflow-hidden group relative cursor-pointer">
+            <img 
+              src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80" 
+              alt="Donair Spring Rolls" 
+              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out" 
+            />
+            <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+              <span className="text-xs uppercase font-display font-black tracking-widest text-white border-b-2 border-brand-red pb-1">
+                Donair Spring Rolls
+              </span>
+            </div>
           </div>
-          <div className="aspect-square overflow-hidden border border-stone-200 group relative">
-            <img src="https://images.unsplash.com/photo-1559742811-82410b51c4c4?auto=format&fit=crop&w=300&q=80" alt="Food 3" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-            <div className="absolute inset-0 bg-brand-red/90 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center"><span className="text-[10px] uppercase font-display font-black tracking-widest bg-white px-3 py-1.5 text-stone-950">Lobster Roll</span></div>
+
+          {/* Row 1 - Item 3: Donair Quesadilla */}
+          <div className="aspect-square overflow-hidden group relative cursor-pointer">
+            <img 
+              src="https://images.unsplash.com/photo-1599974579688-8dbdd335c77f?auto=format&fit=crop&w=600&q=80" 
+              alt="Donair Quesadilla" 
+              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out" 
+            />
+            <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+              <span className="text-xs uppercase font-display font-black tracking-widest text-white border-b-2 border-brand-red pb-1">
+                Donair Quesadilla
+              </span>
+            </div>
           </div>
-          <div className="aspect-square overflow-hidden border border-stone-200 group relative">
-            <img src="https://images.unsplash.com/photo-1576107232684-1279f390859f?auto=format&fit=crop&w=300&q=80" alt="Food 4" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-            <div className="absolute inset-0 bg-brand-red/90 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center"><span className="text-[10px] uppercase font-display font-black tracking-widest bg-white px-3 py-1.5 text-stone-950">Fish & Chips</span></div>
+
+          {/* Row 1 - Item 4: Pepperoni Chips */}
+          <div className="aspect-square overflow-hidden group relative cursor-pointer">
+            <img 
+              src="https://images.unsplash.com/photo-1561651823-34fed022540e?auto=format&fit=crop&w=600&q=80" 
+              alt="Crispy Pepperoni Chips" 
+              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out" 
+            />
+            <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+              <span className="text-xs uppercase font-display font-black tracking-widest text-white border-b-2 border-brand-red pb-1">
+                Pepperoni Chips
+              </span>
+            </div>
           </div>
-          <div className="aspect-square overflow-hidden border border-stone-200 group relative">
-            <img src="https://images.unsplash.com/photo-1541532713592-79a0317b6b77?auto=format&fit=crop&w=300&q=80" alt="Food 5" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-            <div className="absolute inset-0 bg-brand-red/90 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center"><span className="text-[10px] uppercase font-display font-black tracking-widest bg-white px-3 py-1.5 text-stone-950">Chris Pepperoni</span></div>
+
+          {/* Row 1 - Item 5: Fish & Chips */}
+          <div className="aspect-square overflow-hidden group relative cursor-pointer">
+            <img 
+              src="https://images.unsplash.com/photo-1576107232684-1279f390859f?auto=format&fit=crop&w=600&q=80" 
+              alt="Traditional Fish & Chips" 
+              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out" 
+            />
+            <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+              <span className="text-xs uppercase font-display font-black tracking-widest text-white border-b-2 border-brand-red pb-1">
+                Fish & Chips
+              </span>
+            </div>
           </div>
-          <div className="aspect-square overflow-hidden border border-stone-200 group relative">
-            <img src="https://images.unsplash.com/photo-1608270586620-248524c67de9?auto=format&fit=crop&w=300&q=80" alt="Food 6" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-            <div className="absolute inset-0 bg-brand-red/90 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center"><span className="text-[10px] uppercase font-display font-black tracking-widest bg-white px-3 py-1.5 text-stone-950">Beast Ale</span></div>
+
+          {/* Row 2 - Item 6: Beast Ale & Wrap */}
+          <div className="aspect-square overflow-hidden group relative cursor-pointer">
+            <img 
+              src="https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?auto=format&fit=crop&w=600&q=80" 
+              alt="Beast Ale & Wrap" 
+              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out" 
+            />
+            <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+              <span className="text-xs uppercase font-display font-black tracking-widest text-white border-b-2 border-brand-red pb-1">
+                Beast Ale & Wrap
+              </span>
+            </div>
           </div>
+
+          {/* Row 2 - Item 7: Loaded Nachos */}
+          <div className="aspect-square overflow-hidden group relative cursor-pointer">
+            <img 
+              src="https://images.unsplash.com/photo-1513456852971-30c0b8199d4d?auto=format&fit=crop&w=600&q=80" 
+              alt="Loaded Nachos" 
+              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out" 
+            />
+            <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+              <span className="text-xs uppercase font-display font-black tracking-widest text-white border-b-2 border-brand-red pb-1">
+                Loaded Nachos
+              </span>
+            </div>
+          </div>
+
+          {/* Row 2 - Item 8: Garlic Fingers */}
+          <div className="aspect-square overflow-hidden group relative cursor-pointer">
+            <img 
+              src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=600&q=80" 
+              alt="Garlic Fingers" 
+              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out" 
+            />
+            <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+              <span className="text-xs uppercase font-display font-black tracking-widest text-white border-b-2 border-brand-red pb-1">
+                Garlic Fingers
+              </span>
+            </div>
+          </div>
+
+          {/* Row 2 - Item 9: Eggs Benedict Skillet */}
+          <div className="aspect-square overflow-hidden group relative cursor-pointer">
+            <img 
+              src="https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=600&q=80" 
+              alt="East Coast Brunch" 
+              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out" 
+            />
+            <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+              <span className="text-xs uppercase font-display font-black tracking-widest text-white border-b-2 border-brand-red pb-1">
+                East Coast Brunch
+              </span>
+            </div>
+          </div>
+
+          {/* Row 2 - Item 10: Mediterranean Bowl */}
+          <div className="aspect-square overflow-hidden group relative cursor-pointer">
+            <img 
+              src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=600&q=80" 
+              alt="Donair Bowl" 
+              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out" 
+            />
+            <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+              <span className="text-xs uppercase font-display font-black tracking-widest text-white border-b-2 border-brand-red pb-1">
+                Donair Bowl
+              </span>
+            </div>
+          </div>
+
         </div>
       </section>
 
