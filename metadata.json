@@ -1,0 +1,6 @@
+{
+  "name": "Blowers & Grafton",
+  "description": "An exact replica of the Blowers & Grafton website featuring all location pages, Hali Hour menus, reservations, and authentic East Coast street food vibes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
