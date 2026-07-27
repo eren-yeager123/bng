@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { Anchor, ChefHat, Utensils, ArrowRight, ChevronLeft, ChevronRight, Star, Heart, Compass, Sparkles, Fish, Calendar } from "lucide-react";
 import { dailySpecials, guestReviews, locations } from "../data";
+import FaqAccordion, { FaqItemData } from "./FaqAccordion";
 
 interface HomePageProps {
   navigate: (route: string) => void;
@@ -272,7 +273,7 @@ export default function HomePage({ navigate, openBookingModal, openOrderModal }:
                 EAST COAST HOSPITALITY
               </h3>
               <p className="text-xs text-stone-600 font-sans leading-relaxed">
-                At Blowers & Grafton, East Coast Hospitality is more than just a phrase—it's our foundation. We create a laid-back, welcoming environment where laughter and good times flourish. With genuine connections and exceptional food and drinks, we've become one of the favourite restaurants in Calgary for authentic East Coast hospitality and memorable dining experiences.
+                At Blowers & Grafton, East Coast Hospitality is more than just a phrase - it's our foundation. We create a laid-back, welcoming environment where laughter and good times flourish. With genuine connections, exceptional food, and authentic <strong className="text-stone-950 font-semibold">Canadian cuisine</strong>, we've become a favourite <button onClick={() => navigate("locations")} className="text-brand-red font-semibold hover:underline cursor-pointer">family restaurant</button> for memorable dining experiences.
               </p>
             </div>
 
@@ -310,8 +311,8 @@ export default function HomePage({ navigate, openBookingModal, openOrderModal }:
         <div className="max-w-7xl mx-auto px-4 lg:px-6 space-y-16">
           
           <div className="text-center space-y-4">
-            <h2 className="font-display font-black text-3xl sm:text-5xl text-stone-950 uppercase tracking-widest">
-              DAILY SPECIALS TO "FILL YER BOOTS"
+            <h2 className="font-display font-black text-3xl sm:text-5xl text-stone-950 tracking-wide">
+              Daily Specials to "Fill Yer Boots"
             </h2>
             <p className="text-xs text-stone-600 max-w-3xl mx-auto leading-relaxed">
               Looking for casual dining near me? Our daily food and drink specials make every visit worth coming back for, whether you're catching up with friends or enjoying a relaxed meal.
@@ -407,8 +408,8 @@ export default function HomePage({ navigate, openBookingModal, openOrderModal }:
             <span className="text-[10px] font-display tracking-widest text-brand-red font-black uppercase block">
               B&G Signature Craft Ale
             </span>
-            <h2 className="font-display font-black text-3xl sm:text-5xl text-stone-950 uppercase tracking-widest leading-tight">
-              Light, Mysterious <br />& Delicious
+            <h2 className="font-display font-black text-3xl sm:text-4xl md:text-5xl text-stone-950 uppercase tracking-widest leading-tight">
+              Light, Mysterious & Delicious – Crafted on the East Coast
             </h2>
             <div className="text-xs text-stone-600 font-sans space-y-4 leading-relaxed">
               <p>
@@ -543,14 +544,11 @@ export default function HomePage({ navigate, openBookingModal, openOrderModal }:
       <section className="w-full bg-white py-16 md:py-24 border-b border-stone-200">
         <div className="max-w-7xl mx-auto px-4 lg:px-6">
           
-          {/* High Fidelity Banner from Screenshot 2 */}
+          {/* High Fidelity Banner */}
           <div className="text-center space-y-2 max-w-5xl mx-auto">
-            <h2 className="font-display font-black text-2xl sm:text-4xl text-black uppercase tracking-wider">
-              DISCOVER BLOWERS & GRAFTON’S
+            <h2 className="font-display font-black text-2xl sm:text-4xl text-black tracking-wider">
+              Discover Blowers & Grafton's East Coast Dishes Across Alberta
             </h2>
-            <h3 className="font-display font-black text-2xl sm:text-4xl text-brand-red uppercase tracking-wider">
-              EAST-COAST DISHES ACROSS ALBERTA!
-            </h3>
             
             {/* Large Wide Red Locations Button */}
             <div className="pt-8 max-w-4xl mx-auto">
@@ -836,59 +834,141 @@ export default function HomePage({ navigate, openBookingModal, openOrderModal }:
       </section>
 
       {/* SECTION 10.5: FAQ SECTION */}
-      <section className="w-full bg-white py-24 border-b border-stone-200">
-        <div className="max-w-6xl mx-auto px-6 lg:px-8 space-y-16">
-          <div className="text-center space-y-3">
-            <h2 className="font-display font-black text-3xl sm:text-5xl text-stone-950 uppercase tracking-widest">
-              Frequently Asked Questions
-            </h2>
-            <p className="text-xs text-stone-600 max-w-2xl mx-auto font-sans leading-relaxed">
-              Have questions about Blowers & Grafton? Find answers to our most commonly asked questions below.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
-            {/* FAQ 1 */}
-            <div className="space-y-3 border-l-2 border-brand-red pl-5">
-              <h3 className="font-display font-black text-sm tracking-wide text-stone-950 uppercase">
-                1. Why is Blowers & Grafton one of the favourite restaurants in Calgary?
-              </h3>
-              <p className="text-xs text-stone-600 font-sans leading-relaxed">
-                Blowers & Grafton combines authentic East Coast hospitality with signature donairs, fresh seafood, handcrafted burgers, and a welcoming atmosphere that keeps guests coming back.
-              </p>
-            </div>
-
-            {/* FAQ 2 */}
-            <div className="space-y-3 border-l-2 border-brand-red pl-5">
-              <h3 className="font-display font-black text-sm tracking-wide text-stone-950 uppercase">
-                2. Is Blowers & Grafton a good choice for family restaurants in Calgary?
-              </h3>
-              <p className="text-xs text-stone-600 font-sans leading-relaxed">
-                Yes. Our relaxed atmosphere, diverse menu, and daily specials make Blowers & Grafton a great place for family meals, celebrations, and casual get-togethers.
-              </p>
-            </div>
-
-            {/* FAQ 3 */}
-            <div className="space-y-3 border-l-2 border-brand-red pl-5">
-              <h3 className="font-display font-black text-sm tracking-wide text-stone-950 uppercase">
-                3. Do you serve fresh seafood?
-              </h3>
-              <p className="text-xs text-stone-600 font-sans leading-relaxed">
-                Absolutely. Our menu features East Coast-inspired favourites, including Mini Lobster Rolls, Fish & Chips, and other seafood classics prepared with quality ingredients.
-              </p>
-            </div>
-
-            {/* FAQ 4 */}
-            <div className="space-y-3 border-l-2 border-brand-red pl-5">
-              <h3 className="font-display font-black text-sm tracking-wide text-stone-950 uppercase">
-                4. Where can I find Blowers & Grafton?
-              </h3>
-              <p className="text-xs text-stone-600 font-sans leading-relaxed">
-                With locations across Alberta, it's easy to enjoy authentic East Coast comfort food wherever you are. Visit our Locations page to find the restaurant nearest you.
-              </p>
-            </div>
-          </div>
-        </div>
+      <section className="w-full bg-white py-20 md:py-24 border-b border-stone-200">
+        <FaqAccordion
+          title="Frequently Asked Questions"
+          subtitle="Have questions about Blowers & Grafton? Find answers to our most commonly asked questions below."
+          items={[
+            {
+              question: "1. Why choose Blowers & Grafton?",
+              answer: (
+                <p>
+                  Blowers & Grafton combines authentic East Coast hospitality with signature donairs, handcrafted burgers, and authentic <strong className="font-semibold text-stone-900">Canadian cuisine</strong> in a welcoming atmosphere. Kids are always welcome, making it a great choice for family meals, celebrations, and casual get-togethers.
+                </p>
+              )
+            },
+            {
+              question: "2. Is Blowers & Grafton a good family restaurant?",
+              answer: (
+                <p>
+                  Yes. Our relaxed atmosphere, diverse menu, and daily specials make Blowers & Grafton a great <strong className="font-semibold text-stone-900">family restaurant</strong> for family meals, celebrations, and casual get-togethers.
+                </p>
+              )
+            },
+            {
+              question: "3. Is Blowers & Grafton a good restaurant for lunch?",
+              answer: (
+                <p>
+                  Absolutely. Whether you're taking a lunch break, meeting friends, or enjoying a casual meal with family, Blowers & Grafton offers handcrafted comfort food, daily specials, and East Coast favourites, making it a great <strong className="font-semibold text-stone-900">restaurant for lunch</strong>.
+                </p>
+              )
+            },
+            {
+              question: "4. Where can I find Blowers & Grafton?",
+              answer: (
+                <p>
+                  With locations across Alberta, it's easy to enjoy authentic East Coast comfort food wherever you are. Visit our{" "}
+                  <button onClick={() => navigate("locations")} className="text-brand-red font-semibold hover:underline cursor-pointer">
+                    Locations page
+                  </button>{" "}
+                  to find the restaurant nearest you.
+                </p>
+              )
+            },
+            {
+              question: "5. Can I make a reservation online?",
+              answer: (
+                <p>
+                  Yes. You can reserve a table online at any Blowers & Grafton location using our online booking system. Simply choose your preferred location, date, and time to secure your table.
+                </p>
+              )
+            },
+            {
+              question: "6. Is parking available?",
+              answer: (
+                <p>
+                  Yes. Most Blowers & Grafton locations offer convenient parking. Some locations provide dedicated parking lots, while Mission and Whyte Ave offer nearby street parking and convenient public transit access. Visit your preferred location page for parking details.
+                </p>
+              )
+            },
+            {
+              question: "7. Are kids welcome at Blowers & Grafton?",
+              answer: (
+                <p>
+                  Absolutely. Kids are always welcome at Blowers & Grafton. Our welcoming East Coast hospitality, relaxed atmosphere, and diverse menu make us a great place for family meals, celebrations, and casual get-togethers.
+                </p>
+              )
+            },
+            {
+              question: "8. Does Blowers & Grafton have patio seating?",
+              answer: (
+                <p>
+                  Yes. Select Blowers & Grafton locations offer outdoor patio seating during the warmer months. Visit your preferred location page to see the amenities available at that restaurant.
+                </p>
+              )
+            },
+            {
+              question: "9. Do you offer gluten-friendly options?",
+              answer: (
+                <p>
+                  Yes. We offer a variety of gluten-friendly options for guests with dietary preferences. Visit our{" "}
+                  <button onClick={() => navigate("menu")} className="text-brand-red font-semibold hover:underline cursor-pointer">
+                    Gluten-Friendly Menu
+                  </button>{" "}
+                  to explore available choices, or speak with your server for more information.
+                </p>
+              )
+            },
+            {
+              question: "10. Do you offer takeout or delivery?",
+              answer: (
+                <p>
+                  Yes. Blowers & Grafton offers both takeout and delivery. You can place an order through our{" "}
+                  <button onClick={openOrderModal} className="text-brand-red font-semibold hover:underline cursor-pointer">
+                    Order Now page
+                  </button>{" "}
+                  or enjoy delivery through SkipTheDishes at participating locations.
+                </p>
+              )
+            },
+            {
+              question: "11. Can I book large groups or private events?",
+              answer: (
+                <p>
+                  Absolutely. Whether you're planning a birthday celebration, corporate gathering, or special event, Blowers & Grafton offers group booking options at participating locations. Visit our{" "}
+                  <button onClick={openBookingModal} className="text-brand-red font-semibold hover:underline cursor-pointer">
+                    Group Bookings page
+                  </button>{" "}
+                  to learn more and submit an inquiry.
+                </p>
+              )
+            },
+            {
+              question: "12. What is Hali Hour?",
+              answer: (
+                <p>
+                  Hali Hour is Blowers & Grafton's signature food and drink special available for dine-in guests. Visit our{" "}
+                  <button onClick={() => navigate("menu")} className="text-brand-red font-semibold hover:underline cursor-pointer">
+                    Hali Hour page
+                  </button>{" "}
+                  to view the latest menu, participating items, and current serving times.
+                </p>
+              )
+            },
+            {
+              question: "13. Where can I find my nearest Blowers & Grafton location?",
+              answer: (
+                <p>
+                  Blowers & Grafton has locations across Alberta. Visit our{" "}
+                  <button onClick={() => navigate("locations")} className="text-brand-red font-semibold hover:underline cursor-pointer">
+                    Locations page
+                  </button>{" "}
+                  to find the restaurant nearest you, along with hours, directions, menus, and contact information.
+                </p>
+              )
+            }
+          ]}
+        />
       </section>
 
       {/* SECTION 11: INSTAGRAM/FOOD FLUSH GRID (2x5 SEAMLESS) */}

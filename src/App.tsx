@@ -42,14 +42,46 @@ export default function App() {
     let description = "Enjoy authentic East Coast dining, fresh seafood, handcrafted burgers, donairs, daily specials, and genuine hospitality at Blowers & Grafton.";
 
     if (currentRoute === "home" || currentRoute === "") {
-      title = "Restaurants in Calgary | East Coast Dining | Blowers & Grafton";
-      description = "Looking for restaurants in Calgary? Enjoy authentic East Coast dining, fresh seafood, handcrafted burgers, donairs, daily specials, and genuine hospitality at Blowers & Grafton";
+      title = "Family Restaurant | Canadian Cuisine | Blowers & Grafton";
+      description = "Looking for restaurants near me? Enjoy authentic East Coast-inspired Canadian cuisine, handcrafted burgers, donairs, daily specials, and genuine hospitality at Blowers & Grafton.";
     } else if (currentRoute === "menu") {
       title = "Our Menu | Authentic East Coast Street Food | Blowers & Grafton";
       description = "Explore our menu of legendary Halifax donairs, garlic fingers, fresh lobster rolls, crispy pepperoni chips, and handcrafted beverages.";
     } else if (currentRoute === "locations" || currentRoute.startsWith("location/")) {
-      title = "Find a Location Near You | Blowers & Grafton";
-      description = "Find a Blowers & Grafton restaurant near you in Calgary, Edmonton, Sherwood Park, Lloydminster, Lethbridge, or Medicine Hat.";
+      if (currentRoute === "location/mission") {
+        title = "Restaurants in Mission Calgary | Blowers & Grafton Mission";
+        description = "Looking for restaurants in Mission Calgary? Visit Blowers & Grafton Mission for authentic East Coast comfort food, Fish and Chips, handcrafted burgers, daily Hali Hour, and genuine hospitality.";
+      } else if (currentRoute === "location/creekside") {
+        title = "Restaurants in Creekside Calgary | Blowers & Grafton Creekside";
+        description = "Looking for restaurants in Creekside Calgary? Visit Blowers & Grafton Creekside for authentic East Coast comfort food, Fish and Chips, handcrafted burgers, daily Hali Hour, and live entertainment.";
+      } else if (currentRoute === "location/shawnessy") {
+        title = "Restaurants in Shawnessy Calgary | Blowers & Grafton Shawnessy";
+        description = "Looking for restaurants in Shawnessy Calgary? Visit Blowers & Grafton Shawnessy for authentic East Coast comfort food, Fish & Chips, handcrafted burgers, live music, daily Hali Hour, and genuine hospitality.";
+      } else if (currentRoute === "location/whyte-ave") {
+        title = "Restaurants in Whyte Ave | Blowers & Grafton Whyte Ave";
+        description = "Looking for restaurants in Whyte Ave? Visit Blowers & Grafton Whyte Ave for authentic East Coast comfort food, Fish & Chips, handcrafted burgers, daily Hali Hour, live entertainment, and genuine hospitality.";
+      } else if (currentRoute === "location/windermere") {
+        title = "Restaurants in Windermere | Blowers & Grafton Windermere";
+        description = "Looking for restaurants in Windermere? Visit Blowers & Grafton Windermere for authentic East Coast comfort food, Fish & Chips, handcrafted burgers, daily Hali Hour, live entertainment, and genuine hospitality.";
+      } else if (currentRoute === "location/red-deer") {
+        title = "Restaurants in Red Deer | Blowers & Grafton Red Deer";
+        description = "Looking for restaurants in Red Deer? Visit Blowers & Grafton Red Deer for authentic East Coast comfort food, Fish & Chips, handcrafted burgers, daily Hali Hour, DJ Nights, and genuine hospitality.";
+      } else if (currentRoute === "location/sherwood-park") {
+        title = "Restaurants in Sherwood Park | Blowers & Grafton Sherwood Park";
+        description = "Looking for restaurants in Sherwood Park? Visit Blowers & Grafton Sherwood Park for authentic East Coast comfort food, Fish & Chips, handcrafted burgers, daily Hali Hour, live music, and genuine hospitality.";
+      } else if (currentRoute === "location/lethbridge") {
+        title = "Restaurants in Lethbridge | Blowers & Grafton Lethbridge";
+        description = "Looking for restaurants in Lethbridge? Visit Blowers & Grafton Lethbridge for authentic East Coast comfort food, Fish & Chips, handcrafted burgers, daily Hali Hour, and genuine hospitality.";
+      } else if (currentRoute === "location/medicine-hat") {
+        title = "Restaurants in Medicine Hat | Blowers & Grafton Medicine Hat";
+        description = "Looking for restaurants in Medicine Hat? Visit Blowers & Grafton Medicine Hat for authentic East Coast comfort food, Fish & Chips, handcrafted burgers, daily Hali Hour, live entertainment, and genuine hospitality.";
+      } else if (currentRoute === "location/lloydminster") {
+        title = "Restaurants in Lloydminster | Blowers & Grafton Lloydminster";
+        description = "Looking for restaurants in Lloydminster? Visit Blowers & Grafton Lloydminster for authentic East Coast comfort food, Fish & Chips, handcrafted burgers, daily Hali Hour, Music Bingo, and genuine hospitality.";
+      } else {
+        title = "Find a Location Near You | Blowers & Grafton";
+        description = "Find a Blowers & Grafton restaurant near you in Calgary, Edmonton, Sherwood Park, Lloydminster, Lethbridge, or Medicine Hat.";
+      }
     } else if (currentRoute === "about") {
       title = "Our Story & Hospitality | Blowers & Grafton";
       description = "Discover the heart of Blowers & Grafton. Rooted in East Coast hospitality, we bring the vibrant streets of Halifax to Alberta.";
